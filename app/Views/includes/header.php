@@ -37,10 +37,10 @@
 
     <div class="offcanvas-body">
         <ul class="list-unstyled">
-            <li><a href="#">Entenda o racismo</a></li>
-            <li><a href="#">Conheça seus direitos</a></li>
-            <li><a href="#">Denuncie o racismo</a></li>
-            <li><a href="#">Ações afirmativas e cotas</a></li>
+            <li><a href="<?= e(url('/categoria/entenda')) ?>">Entenda o racismo</a></li>
+            <li><a href="<?= e(url('/categoria/conheca')) ?>">Conheça seus direitos</a></li>
+            <li><a href="<?= e(url('/categoria/denuncie')) ?>">Denuncie o racismo</a></li>
+            <li><a href="<?= e(url('/categoria/acoes')) ?>">Ações afirmativas e cotas</a></li>
         </ul>
     </div>
 

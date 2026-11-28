@@ -11,6 +11,12 @@ use PDOException;
 
 class AdministradoresController extends Controller
 {
+
+    /**
+     * Lista todos os administradores cadastrados no banco de dados
+     *
+     * @return void
+     */
     public function index(): void
     {
         $this->requireAdminManager();
@@ -21,6 +27,11 @@ class AdministradoresController extends Controller
         ]);
     }
 
+    /**
+     * Abre o formulário para cadastrar um novo administrador
+     *
+     * @return void
+     */
     public function create(): void
     {
         $this->requireAdminManager();
@@ -28,6 +39,11 @@ class AdministradoresController extends Controller
         $this->renderForm(null, ['nome' => '', 'nivel' => Admin::NIVEL_EDITOR], []);
     }
 
+    /**
+     * Recebe os dados do formulário, valida e cadastra um novo administrador no banco de dados.
+     *
+     * @return void
+     */
     public function store(): void
     {
         $this->requireAdminManager();
@@ -57,6 +73,12 @@ class AdministradoresController extends Controller
         $this->redirect('administradores/index');
     }
 
+    /**
+     * Busca um administrador pelo ID e abre o formulário preenchido para edição.
+     *
+     * @param string $id
+     * @return void
+     */
     public function edit(string $id = ''): void
     {
         $actor = $this->requireAdminManager();
@@ -68,6 +90,12 @@ class AdministradoresController extends Controller
         ], []);
     }
 
+    /**
+     * Recebe os dados editados, valida e atualiza o administrador no banco de dados.
+     *
+     * @param string $id
+     * @return void
+     */
     public function update(string $id = ''): void
     {
         $actor = $this->requireAdminManager();
@@ -99,6 +127,12 @@ class AdministradoresController extends Controller
         $this->redirect('administradores/index');
     }
 
+    /**
+     * Exclui um administrador, desde que não existam restrições que impeçam a exclusão.
+     *
+     * @param string $id
+     * @return void
+     */
     public function destroy(string $id = ''): void
     {
         $actor = $this->requireAdminManager();
@@ -124,9 +158,15 @@ class AdministradoresController extends Controller
         $this->redirect('administradores/index');
     }
 
-    // ----- Auxiliares -----
+    // Auxiliares
 
-    /** Carrega o alvo e garante que o usuário logado pode gerenciá-lo. */
+    /**
+     * Busca o administrador pelo ID e verifica se o usuário logado tem permissão para gerenciá-lo.
+     *
+     * @param array $actor
+     * @param string $id
+     * @return array
+     */
     private function findManageable(array $actor, string $id): array
     {
         $target = ctype_digit($id) ? Admin::find((int) $id) : null;
@@ -142,6 +182,11 @@ class AdministradoresController extends Controller
         return $target;
     }
 
+    /**
+     * 	Lê e organiza os dados enviados pelo formulário através do método POST.
+     *
+     * @return array
+     */
     private function readInput(): array
     {
         return [
@@ -152,6 +197,15 @@ class AdministradoresController extends Controller
         ];
     }
 
+    /**
+     * Verifica se os dados recebidos são válidos, como nome, senha e nível de permissão.
+     * Também verifica se o nome de usuário já está cadastrado.
+     *
+     * @param array $input
+     * @param boolean $passwordRequired
+     * @param integer|null $exceptId
+     * @return array
+     */
     private function validateInput(array $input, bool $passwordRequired, ?int $exceptId): array
     {
         $errors = (new AdminValidator())->validate($input, $passwordRequired);
@@ -168,6 +222,14 @@ class AdministradoresController extends Controller
         return $errors;
     }
 
+    /**
+     * Exibe o formulário de cadastro ou edição, enviando os dados preenchidos e possíveis mensagens de erro.
+     *
+     * @param array|null $target
+     * @param array $input
+     * @param array $errors
+     * @return void
+     */
     private function renderForm(?array $target, array $input, array $errors): void
     {
         $this->render('administradores/form', [

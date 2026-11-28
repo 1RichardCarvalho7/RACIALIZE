@@ -23,6 +23,8 @@
             <div class="card-body">
                 <h2 class="h5">Conteúdos</h2>
                 <p class="text-muted">Criar, editar e excluir artigos, vídeos e gráficos.</p>
+                <a href="<?= e(url('artigos/index')) ?>" class="btn btn-primary">Artigos e vídeos</a>
+                <a href="<?= e(url('graficos/index')) ?>" class="btn btn-primary">Gráficos</a>
             </div>
         </div>
     </div>

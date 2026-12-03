@@ -1,3 +1,11 @@
+/* ===== Cores ===== */
+:root {
+  --link-creme: #f8f0e6;
+  --link-amarelo: #d9a93f;
+  --link-marrom-escuro: #3b2a20;
+  --link-marrom: #5b3f30;
+}
+
 /* Banner principal */
 .hero {
     position: relative;
@@ -8,7 +16,6 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    padding-top: 0;
 }
 
 /* Bloco amarelo */
@@ -86,6 +93,52 @@
 .area-branca {
     min-height: 38vh;
     background: var(--branco);
+}
+
+/* Sessão de cards com links */
+
+/* Organização dos cards */
+.link-card {
+  height: 100%;
+  background-color: var(--link-creme);
+  border-top: 6px solid var(--link-amarelo);
+  border-radius: 14px;
+  padding: 1.8rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.link-card h3 {
+  color: var(--link-marrom-escuro);
+  font-weight: 800;
+  font-size: 1.5rem;
+  margin-bottom: 0.6rem;
+}
+ 
+.link-card p {
+  color: var(--link-marrom);
+  margin: 0;
+}
+
+/* Botão Ver mais */
+.btn-card {
+    background-color: var(--link-marrom);
+    color: white;
+    border-radius: 8px;
+    padding: 0.5rem 1.2rem;
+    margin-top: 1.2rem;
+    align-self: flex-start;
+}
+
+.btn-card:hover {
+    background-color: var(--link-marrom-escuro);
+    color: white;
+}
+
+.link-secao {
+  padding-bottom: 4rem;
+  color: var(--link-marrom);
+  font-size: 1.1rem;
 }
 
 /* Tablets */

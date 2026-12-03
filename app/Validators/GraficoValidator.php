@@ -26,7 +26,7 @@ class GraficoValidator
             $errors['id_categoria'] = 'Selecione uma categoria.';
         }
 
-        // A imagem é uma URL (http ou https) e é obrigatória.
+        // A imagem é uma URLe é obrigatória.
         $url = trim($input['imagem'] ?? '');
         $protocolo = strtolower((string) parse_url($url, PHP_URL_SCHEME));
         if ($url === '') {

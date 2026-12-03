@@ -58,7 +58,6 @@
           <h2 class="sobre-secao-titulo">Nosso objetivo</h2>
         </div>
         <div class="col-md-8">
-          <!-- Edite os textos abaixo à vontade -->
           <p>
             O Racialize Direitos nasceu para reunir, em um só lugar, informações
             claras sobre racismo, direitos e ações afirmativas.
@@ -112,8 +111,5 @@
   </main>
  
   <?php require __DIR__ . '/../includes/footer.php'; ?>
- 
-  <!-- Bootstrap 5 (JS) - necessário para o menu hambúrguer funcionar -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

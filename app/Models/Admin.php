@@ -6,7 +6,7 @@ namespace App\Models;
 
 class Admin
 {
-        /** Primeira conta: não pode ser editada, rebaixada nem excluída por ninguém. */
+    /** Primeira conta: não pode ser editada nem excluída por ninguém. */
     public const NIVEL_GERAL = 1;
     /** Gerencia outros administradores (exceto o nível 1) e conteúdos. */
     public const NIVEL_GERENTE = 2;
@@ -138,7 +138,11 @@ class Admin
     }
         
     
-    /** @return array<int, array> */
+    /**
+     * Retorna o array com os campos: id_administrador, nivelAdministrador e nome
+     *
+     * @return array
+     */
     public static function all(): array
     {
         return Database::connect()->query(

@@ -13,25 +13,25 @@ class CategoriaController extends Controller
     /** Exibe os artigos de "Entenda o racismo". */
     public function entenda(): void
     {
-        $this->exibirCategoria('Entenda o racismo');
+        $this->exibirCategoria(Categoria::ROTAS['entenda']);
     }
 
     /** Exibe os artigos de "Conheça seus direitos". */
     public function conheca(): void
     {
-        $this->exibirCategoria('Conheça seus direitos');
+        $this->exibirCategoria(Categoria::ROTAS['conheca']);
     }
 
     /** Exibe os artigos de "Denuncie o racismo". */
     public function denuncie(): void
     {
-        $this->exibirCategoria('Denuncie o racismo');
+        $this->exibirCategoria(Categoria::ROTAS['denuncie']);
     }
 
     /** Exibe os artigos de "Ações afirmativas e cotas". */
     public function acoes(): void
     {
-        $this->exibirCategoria('Ações afirmativas e cotas');
+        $this->exibirCategoria(Categoria::ROTAS['acoes']);
     }
 
     private function exibirCategoria(string $nome): void

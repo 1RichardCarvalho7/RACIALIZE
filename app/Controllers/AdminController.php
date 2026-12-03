@@ -86,11 +86,6 @@ class AdminController extends Controller
         $this->redirect('auth/login');
     }
 
-    public function created(): void
-    {
-        $this->render('admins/created', ['title' => 'Cadastro concluído'], 'main');
-    }
-
     private function renderForm(array $errors, array $input): void
     {
         $this->render('admins/create', [

@@ -46,7 +46,7 @@ body {
     font-weight: 600;
     padding: 9px 17px !important;
     background: rgba(101, 69, 47, 0.09);
-    border-radius: 30px;
+    border-radius: 10px;
     transition: .2s ease;
 }
 
@@ -55,54 +55,11 @@ body {
     color: var(--branco) !important;
 }
 
-/* Menu hambúrguer */
-.btn-hamburguer {
-    width: 38px;
-    height: 30px;
-    padding: 0;
-    margin-right: 30px !important;
-    background: transparent;
-    border: none;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    cursor: pointer;
-    flex-shrink: 0;
-}
-
-.btn-hamburguer span {
-    display: block;
-    width: 100%;
-    height: 3px;
-    border-radius: 3px;
-    background: var(--marrom-escuro);
-}
-
-/* Menu lateral */
-.menu-lateral {
-    background: var(--marrom-escuro);
-    color: var(--branco);
-}
-
-.menu-lateral .offcanvas-title {
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 700;
-}
-
-.menu-lateral a {
-    display: block;
-    padding: 15px 0;
-    color: var(--branco);
-    text-decoration: none;
-    font-size: 1rem;
-    font-weight: 500;
-    border-bottom: 1px solid rgba(255,255,255,.15);
-    transition: .2s ease;
-}
-
-.menu-lateral a:hover {
-    color: var(--amarelo-claro);
-    padding-left: 8px;
+/* Botão home*/
+.logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
 }
 
 /* Rodapé */
@@ -178,11 +135,6 @@ body {
 }
 
 /* Responsividade dos elementos compartilhados */
-@media (max-width: 991px) {
-    .btn-hamburguer {
-        margin-right: 18px !important;
-    }
-}
 
 @media (max-width: 767px) {
     .rodape {
@@ -202,11 +154,5 @@ body {
 
     .navbar .container-fluid {
         padding: 0 15px;
-    }
-
-    .btn-hamburguer {
-        width: 30px;
-        height: 25px;
-        margin-right: 12px !important;
     }
 }

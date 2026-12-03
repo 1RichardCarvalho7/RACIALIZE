@@ -31,7 +31,7 @@ class Auth
     {
         self::start();
 
-        // Gera um novo ID de sessão e descarta o antigo (evita session fixation)
+        // Gera um novo ID de sessão e descarta o antig
         session_regenerate_id(true);
 
         // Guarda só o ID na sessão; os demais dados vêm do banco quando precisar

@@ -35,17 +35,12 @@ class ArtigosController extends Controller
             $this->abort(404, 'Artigo não encontrado.');
         }
 
-        $rotas = [
-            'Entenda o racismo' => 'categoria/entenda',
-            'Conheça seus direitos' => 'categoria/conheca',
-            'Denuncie o racismo' => 'categoria/denuncie',
-            'Ações afirmativas e cotas' => 'categoria/acoes',
-        ];
+        $slug = Categoria::slugPorNome($artigo['categoria']);
 
         $this->render('artigos/show', [
             'title' => $artigo['titulo'],
             'artigo' => $artigo,
-            'categoriaUrl' => url($rotas[$artigo['categoria']] ?? 'home/index'),
+            'categoriaUrl' => url($slug !== null ? 'categoria/' . $slug : 'home/index'),
         ], 'site');
     }
 

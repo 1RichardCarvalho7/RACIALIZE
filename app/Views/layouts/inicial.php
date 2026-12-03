@@ -1,3 +1,15 @@
+<?php
+use App\Models\Categoria;
+
+// texto de cada card da página inicial (a chave é o slug de Categoria::ROTAS)
+$descricoes = [
+    'entenda'  => 'Compreenda as diferentes formas de racismo, suas origens e como ele se manifesta na sociedade.',
+    'conheca'  => 'Conheça as leis que protegem a população negra e saiba quais são seus direitos diante da discriminação racial.',
+    'denuncie' => 'Saiba como identificar situações de racismo, quais canais procurar e como realizar uma denúncia.',
+    'acoes'    => 'Entenda a importância das ações afirmativas, conheça as políticas de cotas e seu papel na promoção da igualdade.',
+];
+?>
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -20,8 +32,6 @@
   <?php require __DIR__ . '/../includes/header.php'; ?>
 
   <header class="hero">
-
-    <!-- Conteúdo do hero: título + subtítulo (à esquerda) e foto (à direita) -->
     <div class="container-fluid hero-conteudo">
       <div class="row align-items-center h-100">
 
@@ -33,7 +43,6 @@
           </p>
         </div>
 
-        <!-- Troque o arquivo da imagem em img/modelo.png -->
         <div class="col-md-4 d-none d-md-flex justify-content-end align-self-end">
           <img src="<?= e(url('public/img/mulhermodelositenegra.png')) ?>" alt="Mulher negra de cabelo curto" class="foto-hero">
         </div>
@@ -42,11 +51,22 @@
     </div>
   </header>
 
-  <main class="area-branca"></main>
+  <main class="area-branca">
+    <section class="link-secao container pt-5">
+      <div class="row gy-4">
+        <?php foreach (Categoria::ROTAS as $slug => $nome): ?>
+          <div class="col-md-6">
+            <article class="link-card">
+              <h3><?= e($nome) ?></h3>
+              <p><?= e($descricoes[$slug] ?? '') ?></p>
+              <a href="<?= e(url('categoria/' . $slug)) ?>" class="btn btn-card">Ver mais</a>
+            </article>
+          </div>
+        <?php endforeach; ?>
+      </div>
+    </section>
+  </main>
 
   <?php require __DIR__ . '/../includes/footer.php'; ?>
-
-  <!-- Bootstrap 5 (JS) - necessário para o menu hambúrguer funcionar -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
